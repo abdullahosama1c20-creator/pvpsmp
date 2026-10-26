@@ -16,6 +16,7 @@ public final class PvPSMPPlugin extends JavaPlugin {
     private CombatManager combat;
     private PotionManager potions;
     private ClaimManager claims;
+    private TeleportManager teleports;
     private AbilityListener abilityListener;
 
     @Override
@@ -27,6 +28,7 @@ public final class PvPSMPPlugin extends JavaPlugin {
         combat = new CombatManager(this);
         potions = new PotionManager(this);
         claims = new ClaimManager(this);
+        teleports = new TeleportManager(this);
         abilities = new AbilityManager(this);
         abilityListener = new AbilityListener(this);
 
@@ -42,6 +44,7 @@ public final class PvPSMPPlugin extends JavaPlugin {
         pm.registerEvents(new ProtectionListener(this), this);
         pm.registerEvents(new ClaimListener(this), this);
         pm.registerEvents(new ResourcePackListener(this), this);
+        pm.registerEvents(teleports, this);
 
         items.registerRecipes();
 
@@ -49,6 +52,12 @@ public final class PvPSMPPlugin extends JavaPlugin {
         for (String n : List.of("pvpsmp", "leaderboard", "ability", "claim", "protection")) {
             PluginCommand c = getCommand(n);
             if (c != null) { c.setExecutor(cmd); c.setTabCompleter(cmd); }
+        }
+
+        TeleportCommands tcmd = new TeleportCommands(this);
+        for (String n : TeleportCommands.NAMES) {
+            PluginCommand c = getCommand(n);
+            if (c != null) { c.setExecutor(tcmd); c.setTabCompleter(tcmd); }
         }
 
         abilities.startHud();
@@ -70,5 +79,6 @@ public final class PvPSMPPlugin extends JavaPlugin {
     public CombatManager combat() { return combat; }
     public PotionManager potions() { return potions; }
     public ClaimManager claims() { return claims; }
+    public TeleportManager teleports() { return teleports; }
     public AbilityListener abilityListener() { return abilityListener; }
 }

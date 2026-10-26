@@ -93,3 +93,9 @@ resource-pack:
   sha1: ""            # optional (40 hex chars, shown in each GitHub release). Leave empty to skip the check.
   required: false     # true = players who decline are kicked
   prompt: "Accept the resource pack to see the custom Celestified textures!"
+
+teleport:
+  warmup-seconds: 5              # stand still this long before teleporting (ops skip it)
+  cooldown-seconds: 30           # between teleports (ops skip it)
+  max-homes: 3
+  request-expire-seconds: 60

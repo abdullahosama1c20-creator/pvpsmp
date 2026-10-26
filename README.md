@@ -71,3 +71,13 @@ Important: pack.mcmeta and the `assets` folder must be at the ROOT of the zip, n
 Resource pack now also textures: Strength Vial, OP Potion, Shield Breaker (normal + splash), and Celestified armor
 (inventory icons + the model worn on the body: assets/pvpsmp/equipment/celestial.json). Armor trims may not show on the custom model.
 After updating the pack, copy the new sha1 from the GitHub release notes into `resource-pack.sha1` so clients re-download it.
+
+## Teleports
+/spawn, /setspawn (admin), /sethome [name], /home [name], /delhome [name], /homes, /tpa <p>, /tpahere <p>, /tpaccept, /tpdeny, /tpcancel.
+Warmup (stand still), cooldown, and no teleporting while in combat. Cancelled if you move or take damage.
+Stored in teleports.yml. Settings under `teleport:` in config.yml.
+
+## Importing homes from another plugin
+`/pvpsmp importhomes [folder]` (default folder `SetHome`) reads plugins/<folder>/homes/<uuid>.yml, finds every saved location
+(world + x/y/z) and copies it into teleports.yml. Existing homes are never overwritten. Afterwards REMOVE the old home plugin,
+otherwise both plugins fight over /home, /sethome, /delhome and /homes.

@@ -120,6 +120,10 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
         if (!s.hasPermission("pvpsmp.admin")) { s.sendMessage(Txt.c("No permission.", NamedTextColor.RED)); return; }
         if (a.length == 0) { s.sendMessage(Txt.c("/pvpsmp <give|ability|reload>", NamedTextColor.GRAY)); return; }
         switch (a[0].toLowerCase()) {
+            case "importhomes" -> {
+                String folder = a.length > 1 ? a[1] : "SetHome";
+                s.sendMessage(Txt.c(plugin.teleports().importHomes(folder), NamedTextColor.GREEN));
+            }
             case "reload" -> {
                 plugin.reloadConfig();
                 s.sendMessage(Txt.c("Config reloaded (brewing recipes need a restart).", NamedTextColor.GREEN));
@@ -160,7 +164,7 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
         if (cmd.getName().equalsIgnoreCase("protection")) return a.length == 1 ? List.of("off") : List.of();
         if (!cmd.getName().equalsIgnoreCase("pvpsmp")) return List.of();
         List<String> out = new ArrayList<>();
-        if (a.length == 1) out.addAll(List.of("give", "ability", "reload"));
+        if (a.length == 1) out.addAll(List.of("give", "ability", "reload", "importhomes"));
         else if (a.length == 2) Bukkit.getOnlinePlayers().forEach(p -> out.add(p.getName()));
         else if (a.length == 3 && a[0].equalsIgnoreCase("give")) out.addAll(Items.GIVE_NAMES);
         else if (a.length == 3 && a[0].equalsIgnoreCase("ability")) {

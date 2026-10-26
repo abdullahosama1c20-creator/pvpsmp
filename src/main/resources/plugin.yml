@@ -18,6 +18,33 @@ commands:
     usage: /claim [here|remove|trust <player>|untrust <player>|info]
   protection:
     description: Check or end new-player protection
+  spawn:
+    description: Teleport to spawn
+  setspawn:
+    description: Set the spawn point (admin)
+  sethome:
+    description: Set a home
+    usage: /sethome [name]
+  home:
+    description: Teleport to a home
+    usage: /home [name]
+  delhome:
+    description: Delete a home
+    usage: /delhome [name]
+  homes:
+    description: List your homes
+  tpa:
+    description: Ask to teleport to a player
+    usage: /tpa <player>
+  tpahere:
+    description: Ask a player to teleport to you
+    usage: /tpahere <player>
+  tpaccept:
+    description: Accept a teleport request
+  tpdeny:
+    description: Deny a teleport request
+  tpcancel:
+    description: Cancel your outgoing teleport request
 permissions:
   pvpsmp.admin:
     default: op
