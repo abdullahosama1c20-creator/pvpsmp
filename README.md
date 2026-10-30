@@ -81,3 +81,8 @@ Stored in teleports.yml. Settings under `teleport:` in config.yml.
 `/pvpsmp importhomes [folder]` (default folder `SetHome`) reads plugins/<folder>/homes/<uuid>.yml, finds every saved location
 (world + x/y/z) and copies it into teleports.yml. Existing homes are never overwritten. Afterwards REMOVE the old home plugin,
 otherwise both plugins fight over /home, /sethome, /delhome and /homes.
+
+## Balance + cows
+`balance:` in config.yml: mace damage cap, elytra dive-bomb nerf, firework/wind charge cooldowns, elytra on/off switch, and
+"outnumbered" damage reduction (each extra attacker within 8s = -12% damage taken, max -50%).
+`cows:` extra cows with every natural cow spawn. For even more animals also raise `spawn-limits: animals:` in bukkit.yml.

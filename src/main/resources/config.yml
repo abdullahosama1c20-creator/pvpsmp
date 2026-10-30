@@ -99,3 +99,20 @@ teleport:
   cooldown-seconds: 30           # between teleports (ops skip it)
   max-homes: 3
   request-expire-seconds: 60
+
+balance:
+  elytra-enabled: true                    # false = nobody can glide
+  firework-boost-cooldown-seconds: 6      # delay between firework boosts while gliding (0 = off)
+  wind-charge-cooldown-seconds: 5         # delay between wind charges (0 = off)
+  mace:
+    max-damage: 24                        # per-hit cap (24 = 12 hearts before armor)
+    after-elytra-seconds: 4               # after gliding: no smash blast and a lower damage cap
+    after-elytra-max-damage: 10
+  outnumbered:                            # protects players who are being ganged up on
+    window-seconds: 8
+    reduction-per-extra-attacker: 0.12    # each extra attacker within the window = 12% less damage
+    max-reduction: 0.5
+
+cows:
+  extra-per-spawn: 3                      # extra cows that spawn with each natural cow
+  max-per-area: 25                        # cap within 24 blocks so it can't lag the server

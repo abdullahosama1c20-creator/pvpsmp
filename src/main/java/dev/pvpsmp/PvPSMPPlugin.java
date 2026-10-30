@@ -17,6 +17,7 @@ public final class PvPSMPPlugin extends JavaPlugin {
     private PotionManager potions;
     private ClaimManager claims;
     private TeleportManager teleports;
+    private BalanceListener balance;
     private AbilityListener abilityListener;
 
     @Override
@@ -29,6 +30,7 @@ public final class PvPSMPPlugin extends JavaPlugin {
         potions = new PotionManager(this);
         claims = new ClaimManager(this);
         teleports = new TeleportManager(this);
+        balance = new BalanceListener(this);
         abilities = new AbilityManager(this);
         abilityListener = new AbilityListener(this);
 
@@ -45,6 +47,8 @@ public final class PvPSMPPlugin extends JavaPlugin {
         pm.registerEvents(new ClaimListener(this), this);
         pm.registerEvents(new ResourcePackListener(this), this);
         pm.registerEvents(teleports, this);
+        pm.registerEvents(balance, this);
+        pm.registerEvents(new CowListener(this), this);
 
         items.registerRecipes();
 
@@ -80,5 +84,6 @@ public final class PvPSMPPlugin extends JavaPlugin {
     public PotionManager potions() { return potions; }
     public ClaimManager claims() { return claims; }
     public TeleportManager teleports() { return teleports; }
+    public BalanceListener balance() { return balance; }
     public AbilityListener abilityListener() { return abilityListener; }
 }

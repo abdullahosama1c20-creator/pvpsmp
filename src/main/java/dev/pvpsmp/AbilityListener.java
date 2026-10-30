@@ -196,7 +196,8 @@ public final class AbilityListener implements Listener {
 
     // ---- MACE ----
     private void mace(Player p, LivingEntity target, EntityDamageByEntityEvent e) {
-        boolean smash = p.getFallDistance() > cfg().getDouble("abilities.mace.smash-fall-distance", 1.5);
+        boolean smash = p.getFallDistance() > cfg().getDouble("abilities.mace.smash-fall-distance", 1.5)
+                && !plugin.balance().recentlyGlided(p);   // no smash blast from elytra dive-bombs
         if (!smash) return;
 
         e.setDamage(e.getDamage() * cfg().getDouble("abilities.mace.damage-multiplier", 2.0));
