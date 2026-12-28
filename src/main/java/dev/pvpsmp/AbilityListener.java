@@ -68,14 +68,6 @@ public final class AbilityListener implements Listener {
         AbilityType a = am.get(p);
         ItemStack hand = p.getInventory().getItemInMainHand();
 
-        // The mace ALWAYS has a cooldown: every hit, for every player, ability or not.
-        if (hand.getType() == Material.MACE) {
-            if (!am.ready(p, "mace")) { e.setCancelled(true); return; }
-            int cdSec = cfg().getInt("abilities.mace.cooldown-seconds", 10);
-            am.start(p, "mace", cdSec * 1000L);
-            p.setCooldown(Material.MACE, cdSec * 20);
-        }
-
         if (a == null) return;
         if (a != AbilityType.SWORD && !a.matches(hand)) return;   // sword() does its own weapon/streak handling
         switch (a) {
