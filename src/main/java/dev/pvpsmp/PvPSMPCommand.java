@@ -118,7 +118,7 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
 
     private void admin(CommandSender s, String[] a) {
         if (!s.hasPermission("pvpsmp.admin")) { s.sendMessage(Txt.c("No permission.", NamedTextColor.RED)); return; }
-        if (a.length == 0) { s.sendMessage(Txt.c("/pvpsmp <give|ability|reload>", NamedTextColor.GRAY)); return; }
+        if (a.length == 0) { s.sendMessage(Txt.c("/pvpsmp <give|ability|reload|lifesteal>", NamedTextColor.GRAY)); return; }
         switch (a[0].toLowerCase()) {
             case "importhomes" -> {
                 String folder = a.length > 1 ? a[1] : "SetHome";
@@ -145,7 +145,22 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
                 plugin.abilities().set(t, AbilityType.parse(a[2]));
                 s.sendMessage(Txt.c("Set ability of " + t.getName() + " to " + a[2], NamedTextColor.GREEN));
             }
-            default -> s.sendMessage(Txt.c("/pvpsmp <give|ability|reload>", NamedTextColor.GRAY));
+            case "lifesteal" -> {
+                if (a.length < 2) { s.sendMessage(Txt.c("/pvpsmp lifesteal <player> [hearts]", NamedTextColor.RED)); return; }
+                Player t = Bukkit.getPlayer(a[1]);
+                if (t == null) { s.sendMessage(Txt.c("Player not found.", NamedTextColor.RED)); return; }
+                DataStore.PData d = plugin.data().get(t.getUniqueId());
+                if (a.length >= 3) {
+                    int min = plugin.getConfig().getInt("lifesteal.min-hearts", 1);
+                    int max = plugin.getConfig().getInt("lifesteal.max-hearts", 20);
+                    int n = Math.max(min, Math.min(max, parse(a[2])));
+                    d.hearts = n;
+                    plugin.stats().apply(t);
+                    s.sendMessage(Txt.c("Set lifesteal hearts of " + t.getName() + " to " + n + " (" + (n * 2) + " HP).", NamedTextColor.GREEN));
+                } else {
+                    s.sendMessage(Txt.c(t.getName() + " has " + d.hearts + " hearts (" + (d.hearts * 2) + " HP).", NamedTextColor.YELLOW));
+                }
+            }
         }
     }
 
@@ -164,13 +179,13 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
         if (cmd.getName().equalsIgnoreCase("protection")) return a.length == 1 ? List.of("off") : List.of();
         if (!cmd.getName().equalsIgnoreCase("pvpsmp")) return List.of();
         List<String> out = new ArrayList<>();
-        if (a.length == 1) out.addAll(List.of("give", "ability", "reload", "importhomes"));
+        if (a.length == 1) out.addAll(List.of("give", "ability", "reload", "importhomes", "lifesteal"));
         else if (a.length == 2) Bukkit.getOnlinePlayers().forEach(p -> out.add(p.getName()));
         else if (a.length == 3 && a[0].equalsIgnoreCase("give")) out.addAll(Items.GIVE_NAMES);
         else if (a.length == 3 && a[0].equalsIgnoreCase("ability")) {
             for (AbilityType t : AbilityType.values()) out.add(t.name().toLowerCase());
             out.add("none");
-        }
+        } else if (a.length == 3 && a[0].equalsIgnoreCase("lifesteal")) out.add("<hearts>");
         String last = a[a.length - 1].toLowerCase();
         out.removeIf(x -> !x.toLowerCase().startsWith(last));
         return out;

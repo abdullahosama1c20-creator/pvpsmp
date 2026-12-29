@@ -3,6 +3,8 @@ package dev.pvpsmp;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PotionSplashEvent;
@@ -52,6 +54,17 @@ public final class PotionManager implements Listener {
                     e.setCancelled(true);
                     p.sendMessage(Txt.c("You're already at max Strength.", NamedTextColor.RED));
                 }
+            }
+            case Items.OP_POTION -> {
+                // Full heal + temporary power spike.
+                org.bukkit.attribute.AttributeInstance hp = p.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
+                if (hp != null) p.setHealth(hp.getValue());
+                plugin.stats().addStrength(p, 2);
+                p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 20 * 60, 1, false, false, true));
+                p.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 20 * 60, 1, false, false, true));
+                p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 20 * 60, 1, false, false, true));
+                p.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 60, 1, false, false, true));
+                p.sendMessage(Txt.c("OP Potion consumed: full heal + Strength, Speed, Resistance & Regen for 60s.", NamedTextColor.LIGHT_PURPLE));
             }
             default -> { }
         }
