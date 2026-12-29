@@ -10,7 +10,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
@@ -79,15 +78,6 @@ public final class CombatListener implements Listener {
         if (!allowed.contains(label)) {
             e.setCancelled(true);
             p.sendMessage(Txt.c("You can only use /msg and /w during combat.", NamedTextColor.RED));
-        }
-    }
-
-    /** Elytra doesn't work in combat. */
-    @EventHandler(ignoreCancelled = true)
-    public void onGlide(EntityToggleGlideEvent e) {
-        if (e.getEntity() instanceof Player p && e.isGliding() && combat.isTagged(p)) {
-            e.setCancelled(true);
-            p.sendMessage(Txt.c("Elytra is disabled during combat.", NamedTextColor.RED));
         }
     }
 

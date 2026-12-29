@@ -11,6 +11,7 @@ public final class AbilityManager {
     private final PvPSMPPlugin plugin;
     private final Map<String, Long> cd = new HashMap<>();
     private final Random rnd = new Random();
+    private final Map<UUID, String> lastHud = new HashMap<>();
 
     public AbilityManager(PvPSMPPlugin plugin) { this.plugin = plugin; }
 
@@ -41,6 +42,7 @@ public final class AbilityManager {
 
     // ---- HUD ----
     public void startHud() {
+        if (!plugin.getConfig().getBoolean("abilities.hud-enabled", true)) return;
         Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             for (Player p : Bukkit.getOnlinePlayers()) hud(p);
         }, 10L, 5L);
@@ -52,6 +54,14 @@ public final class AbilityManager {
     }
 
     private void hud(Player p) {
+        String text = buildHud(p);
+        String prev = lastHud.get(p.getUniqueId());
+        if (text == null || text.equals(prev)) return;   // don't spam an identical action bar
+        lastHud.put(p.getUniqueId(), text);
+        p.sendActionBar(LegacyComponentSerializer.legacySection().deserialize(text));
+    }
+
+    private String buildHud(Player p) {
         List<String> parts = new ArrayList<>();
         AbilityType a = get(p);
         if (a != null) {
@@ -74,7 +84,7 @@ public final class AbilityManager {
         if (prot > 0) parts.add("§aProtected " + (prot / 60 + 1) + "m");
         if (!ready(p, "book")) cdPart(parts, p, "book", "Reroll");
         if (plugin.combat().isTagged(p)) parts.add("§cCombat " + (plugin.combat().remaining(p) / 1000 + 1) + "s");
-        if (parts.isEmpty()) return;
-        p.sendActionBar(LegacyComponentSerializer.legacySection().deserialize(String.join(" §8| ", parts)));
+        if (parts.isEmpty()) return null;
+        return String.join(" §8| ", parts);
     }
 }

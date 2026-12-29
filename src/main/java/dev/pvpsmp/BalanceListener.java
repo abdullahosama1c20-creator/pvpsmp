@@ -62,10 +62,6 @@ public final class BalanceListener implements Listener {
         if (!e.getAction().isRightClick() || e.getItem() == null || e.getItem().getType() != Material.FIREWORK_ROCKET) return;
         Player p = e.getPlayer();
         if (!p.isGliding()) return;
-        int s = cfg().getInt("balance.firework-boost-cooldown-seconds", 6);
-        if (s <= 0) return;
-        if (p.hasCooldown(Material.FIREWORK_ROCKET)) { e.setCancelled(true); return; }
-        Bukkit.getScheduler().runTask(plugin, () -> p.setCooldown(Material.FIREWORK_ROCKET, s * 20));
     }
 
     @EventHandler

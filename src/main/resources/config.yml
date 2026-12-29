@@ -26,6 +26,7 @@ kill-farming:
 
 abilities:
   book-cooldown-minutes: 20
+  hud-enabled: true              # set false if another plugin owns the action bar
   axe:
     heal-hearts: 1
     freeze-seconds: 3
