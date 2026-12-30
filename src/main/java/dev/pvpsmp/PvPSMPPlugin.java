@@ -28,7 +28,6 @@ public final class PvPSMPPlugin extends JavaPlugin {
         stats = new Stats(this);
         combat = new CombatManager(this);
         potions = new PotionManager(this);
-        claims = new ClaimManager(this);
         teleports = new TeleportManager(this);
         balance = new BalanceListener(this);
         abilities = new AbilityManager(this);
@@ -44,7 +43,6 @@ public final class PvPSMPPlugin extends JavaPlugin {
         pm.registerEvents(new ArmorListener(this), this);
         pm.registerEvents(new WorldGenListener(this), this);
         pm.registerEvents(new ProtectionListener(this), this);
-        pm.registerEvents(new ClaimListener(this), this);
         pm.registerEvents(new ResourcePackListener(this), this);
         pm.registerEvents(teleports, this);
         pm.registerEvents(balance, this);
@@ -73,7 +71,6 @@ public final class PvPSMPPlugin extends JavaPlugin {
     public void onDisable() {
         if (abilityListener != null) abilityListener.shutdown();
         if (data != null) data.save();
-        if (claims != null) claims.save();
     }
 
     public DataStore data() { return data; }
@@ -82,7 +79,6 @@ public final class PvPSMPPlugin extends JavaPlugin {
     public AbilityManager abilities() { return abilities; }
     public CombatManager combat() { return combat; }
     public PotionManager potions() { return potions; }
-    public ClaimManager claims() { return claims; }
     public TeleportManager teleports() { return teleports; }
     public BalanceListener balance() { return balance; }
     public AbilityListener abilityListener() { return abilityListener; }

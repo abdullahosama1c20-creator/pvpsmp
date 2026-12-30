@@ -83,13 +83,6 @@ worldgen:
 protection:
   minutes: 30               # new-player PvP protection, counts only while online
 
-claims:
-  cost-diamonds: 3                       # diamonds per claimed chunk (0 = free)
-  base-limit: 3                          # claim slots for a brand-new player
-  extra-claim-per-hours-played: 5        # +1 slot for every 5 hours of playtime
-  max-per-player: 15                     # hard cap
-  raidable-after-offline-hours: 72       # owner offline this long = claim can be raided (0 = never). Explosions never work.
-
 resource-pack:
   # Direct download link. With the GitHub workflow this is:
   #   https://github.com/<YOUR_USER>/<YOUR_REPO>/releases/latest/download/PvPSMP-ResourcePack.zip

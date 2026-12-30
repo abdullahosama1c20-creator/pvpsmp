@@ -13,9 +13,6 @@ commands:
     aliases: [lb, kills]
   ability:
     description: Show your ability and cooldowns
-  claim:
-    description: Claim and manage chunks (anti-griefing)
-    usage: /claim [here|remove|trust <player>|untrust <player>|info]
   protection:
     description: Check or end new-player protection
   spawn:
@@ -47,7 +44,4 @@ commands:
     description: Cancel your outgoing teleport request
 permissions:
   pvpsmp.admin:
-    default: op
-  pvpsmp.bypass:
-    description: Ignore claims
     default: op

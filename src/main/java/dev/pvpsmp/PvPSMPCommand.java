@@ -23,7 +23,6 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
         switch (cmd.getName().toLowerCase()) {
             case "leaderboard" -> board(s);
             case "ability" -> ability(s);
-            case "claim" -> claim(s, args);
             case "protection" -> protection(s, args);
             default -> admin(s, args);
         }
@@ -65,55 +64,6 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
             return;
         }
         p.sendMessage(Txt.c("Protection left: " + (d.protection / 60 + 1) + " min (counts while online). /protection off to end early.", NamedTextColor.GREEN));
-    }
-
-    private void claim(CommandSender s, String[] a) {
-        if (!(s instanceof Player p)) { s.sendMessage("Players only."); return; }
-        ClaimManager cm = plugin.claims();
-        UUID me = p.getUniqueId();
-        UUID owner = cm.ownerAt(p.getLocation());
-        boolean admin = p.hasPermission("pvpsmp.bypass");
-        String sub = a.length == 0 ? "here" : a[0].toLowerCase();
-        int max = cm.limitFor(p);
-        int cost = plugin.getConfig().getInt("claims.cost-diamonds", 3);
-        switch (sub) {
-            case "here" -> {
-                if (owner != null) { p.sendMessage(Txt.c("This chunk is already claimed by " + cm.name(owner) + ".", NamedTextColor.RED)); return; }
-                if (!admin && cm.count(me) >= max) { p.sendMessage(Txt.c("You reached your claim limit (" + max + "). /claim remove to free one.", NamedTextColor.RED)); return; }
-                if (!admin && cost > 0) {
-                    ItemStack price = new ItemStack(Material.DIAMOND, cost);
-                    if (!p.getInventory().containsAtLeast(new ItemStack(Material.DIAMOND), cost)) {
-                        p.sendMessage(Txt.c("Claiming costs " + cost + " diamonds.", NamedTextColor.RED));
-                        return;
-                    }
-                    p.getInventory().removeItem(price);
-                }
-                cm.claim(me, p.getLocation());
-                p.sendMessage(Txt.c("Chunk claimed (" + cm.count(me) + "/" + max + "). Use /claim trust <player> to let friends build.", NamedTextColor.GREEN));
-            }
-            case "remove" -> {
-                if (owner == null) p.sendMessage(Txt.c("This chunk isn't claimed.", NamedTextColor.RED));
-                else if (!owner.equals(me) && !admin) p.sendMessage(Txt.c("That claim isn't yours.", NamedTextColor.RED));
-                else { cm.unclaim(p.getLocation()); p.sendMessage(Txt.c("Claim removed.", NamedTextColor.YELLOW)); }
-            }
-            case "trust", "untrust" -> {
-                if (a.length < 2) { p.sendMessage(Txt.c("/claim " + sub + " <player>", NamedTextColor.RED)); return; }
-                Player online = Bukkit.getPlayerExact(a[1]);
-                OfflinePlayer t = online != null ? online : Bukkit.getOfflinePlayerIfCached(a[1]);
-                if (t == null) { p.sendMessage(Txt.c("Player not found.", NamedTextColor.RED)); return; }
-                if (sub.equals("trust")) cm.trust(me, t.getUniqueId()); else cm.untrust(me, t.getUniqueId());
-                p.sendMessage(Txt.c((sub.equals("trust") ? "Trusted " : "Untrusted ") + a[1] + " on all your claims.", NamedTextColor.GREEN));
-            }
-            case "info" -> {
-                p.sendMessage(Txt.c(owner == null ? "This chunk is unclaimed." : "Owner: " + cm.name(owner), NamedTextColor.GOLD));
-                List<String> names = new ArrayList<>();
-                for (UUID u : cm.trusted(owner == null ? me : owner)) names.add(cm.name(u));
-                p.sendMessage(Txt.c("Trusted: " + (names.isEmpty() ? "nobody" : String.join(", ", names)) + "  |  Your claims: " + cm.count(me) + "/" + max
-                        + "  |  Cost: " + cost + " diamonds", NamedTextColor.YELLOW));
-                if (owner != null && cm.raidable(owner)) p.sendMessage(Txt.c("Owner has been offline a long time: this claim is RAIDABLE (explosions still blocked).", NamedTextColor.RED));
-            }
-            default -> p.sendMessage(Txt.c("/claim [here|remove|trust <p>|untrust <p>|info]", NamedTextColor.GRAY));
-        }
     }
 
     private void admin(CommandSender s, String[] a) {
@@ -171,14 +121,6 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender s, Command cmd, String label, String[] a) {
-        if (cmd.getName().equalsIgnoreCase("claim")) {
-            List<String> c = new ArrayList<>();
-            if (a.length == 1) c.addAll(List.of("here", "remove", "trust", "untrust", "info"));
-            else if (a.length == 2 && (a[0].equalsIgnoreCase("trust") || a[0].equalsIgnoreCase("untrust")))
-                Bukkit.getOnlinePlayers().forEach(p -> c.add(p.getName()));
-            c.removeIf(x -> !x.toLowerCase().startsWith(a[a.length - 1].toLowerCase()));
-            return c;
-        }
         if (cmd.getName().equalsIgnoreCase("protection")) return a.length == 1 ? List.of("off") : List.of();
         if (!cmd.getName().equalsIgnoreCase("pvpsmp")) return List.of();
         List<String> out = new ArrayList<>();
