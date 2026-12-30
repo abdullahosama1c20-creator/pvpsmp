@@ -18,6 +18,9 @@ public final class Stats {
 
     public void apply(Player p) {
         DataStore.PData d = plugin.data().get(p.getUniqueId());
+        if (!plugin.getConfig().getBoolean("lifesteal.enabled", true)) {
+            d.hearts = plugin.getConfig().getInt("lifesteal.start-hearts", 10);
+        }
         AttributeInstance hp = p.getAttribute(Attribute.MAX_HEALTH);
         if (hp != null) {
             hp.setBaseValue(d.hearts * 2.0);
@@ -40,6 +43,12 @@ public final class Stats {
     }
 
     public void addHearts(Player p, int delta) {
+        if (!plugin.getConfig().getBoolean("lifesteal.enabled", true)) {
+            DataStore.PData d = plugin.data().get(p.getUniqueId());
+            d.hearts = plugin.getConfig().getInt("lifesteal.start-hearts", 10);
+            apply(p);
+            return;
+        }
         DataStore.PData d = plugin.data().get(p.getUniqueId());
         int min = plugin.getConfig().getInt("lifesteal.min-hearts", 1);
         int max = plugin.getConfig().getInt("lifesteal.max-hearts", 20);

@@ -1,4 +1,5 @@
 lifesteal:
+  enabled: true        # false = no heart transfer on kills, everyone resets to start-hearts
   start-hearts: 10
   min-hearts: 1
   max-hearts: 20
@@ -38,6 +39,8 @@ abilities:
     reward-cooldown-seconds: 60
     streak-timeout-seconds: 6
   mace:
+    enabled: true                # false = mace ability does nothing
+    friendly-fire: false         # false = mace AOE won't damage other players
     cooldown-seconds: 10
     radius: 5.0
     damage-multiplier: 2.0

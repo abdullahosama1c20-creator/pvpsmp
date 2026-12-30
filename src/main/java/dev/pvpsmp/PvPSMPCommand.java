@@ -126,6 +126,9 @@ public final class PvPSMPCommand implements CommandExecutor, TabCompleter {
             }
             case "reload" -> {
                 plugin.reloadConfig();
+                if (!plugin.getConfig().getBoolean("lifesteal.enabled", true)) {
+                    for (Player p : Bukkit.getOnlinePlayers()) plugin.stats().apply(p);
+                }
                 s.sendMessage(Txt.c("Config reloaded (brewing recipes need a restart).", NamedTextColor.GREEN));
             }
             case "give" -> {

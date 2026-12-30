@@ -95,8 +95,10 @@ public final class DeathListener implements Listener {
         plugin.data().get(killer.getUniqueId()).kills++;
 
         // ---- lifesteal ----
-        plugin.stats().addHearts(killer, +1);
-        plugin.stats().addHearts(victim, -1);
+        if (cfg().getBoolean("lifesteal.enabled", true)) {
+            plugin.stats().addHearts(killer, +1);
+            plugin.stats().addHearts(victim, -1);
+        }
 
         // ---- strength drop ----
         DataStore.PData vd = plugin.data().get(victim.getUniqueId());

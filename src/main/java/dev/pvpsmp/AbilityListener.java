@@ -188,7 +188,12 @@ public final class AbilityListener implements Listener {
 
     // ---- MACE ----
     private void mace(Player p, LivingEntity target, EntityDamageByEntityEvent e) {
+        if (!cfg().getBoolean("abilities.mace.enabled", true)) return;
+        if (!am.ready(p, "mace")) return;
+
         boolean smash = p.getFallDistance() > cfg().getDouble("abilities.mace.smash-fall-distance", 1.5)
+                && !p.isFlying()          // no smash while in creative/spectator flight
+                && !p.isGliding()         // no smash while elytra gliding
                 && !plugin.balance().recentlyGlided(p);   // no smash blast from elytra dive-bombs
         if (!smash) return;
 
@@ -197,6 +202,7 @@ public final class AbilityListener implements Listener {
         double radius = cfg().getDouble("abilities.mace.radius", 5.0);
         double aoe = cfg().getDouble("abilities.mace.aoe-damage", 8.0);
         double kb = cfg().getDouble("abilities.mace.knockback", 1.2);
+        boolean ff = cfg().getBoolean("abilities.mace.friendly-fire", false);
         Location center = target.getLocation();
 
         reentry.add(p.getUniqueId());
@@ -204,6 +210,7 @@ public final class AbilityListener implements Listener {
             for (LivingEntity n : center.getWorld().getNearbyLivingEntities(center, radius)) {
                 if (n.equals(p) || n instanceof ArmorStand) continue;
                 if (n instanceof Tameable t && p.equals(t.getOwner())) continue;
+                if (!ff && n instanceof Player) continue;   // no AOE damage to other players
                 if (n instanceof Player op && (op.getGameMode() == GameMode.CREATIVE || op.getGameMode() == GameMode.SPECTATOR)) continue;
                 if (!n.equals(target)) n.damage(aoe, p);
                 Vector v = n.getLocation().toVector().subtract(center.toVector()).setY(0);
@@ -214,6 +221,7 @@ public final class AbilityListener implements Listener {
         } finally {
             reentry.remove(p.getUniqueId());
         }
+        am.start(p, "mace", cfg().getInt("abilities.mace.cooldown-seconds", 10) * 1000L);
         center.getWorld().spawnParticle(Particle.EXPLOSION, center, 1);
         center.getWorld().playSound(center, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.3f);
     }
